@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}myapp{% endblock %}</title>
+    <title>{% block title %}Chromix{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'main/img/logo2.svg' %}">
     <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
 </head>
 <body>
     <header class="site-header">
         <a class="site-logo-link" href="{% url 'index' %}" aria-label="На главную">
-            <img class="site-logo" src="{% static 'main/img/logo.svg' %}" alt="Логотип myapp">
+            <img class="site-logo" src="{% static 'main/img/logo1.svg' %}" alt="Логотип Chromix">
         </a>
         <nav class="site-nav" id="site-nav">
-            <a class="nav-btn{% if request.resolver_match.url_name == 'cotalog' %} active{% endif %}" href="{% url 'cotalog' %}">Палитры</a>
+            <a class="nav-btn{% if request.resolver_match.url_name == 'cotalog' or request.resolver_match.url_name == 'cotalograndom' or request.resolver_match.url_name == 'cotalogchange' %} active{% endif %}" href="{% url 'cotalog' %}">Палитры</a>
             <a class="nav-btn{% if request.resolver_match.url_name == 'color' %} active{% endif %}" href="{% url 'color' %}">Цвет</a>
             <a class="nav-btn{% if request.resolver_match.url_name == 'info' %} active{% endif %}" href="{% url 'info' %}">Информация</a>
         </nav>
@@ -24,12 +25,14 @@
         </button>
     </header>
 
+    {% block main %}
     <main class="container">
         {% block content %}{% endblock %}
     </main>
+    {% endblock %}
 
     <footer class="site-footer">
-        <p>Django project myapp</p>
+        <p>Django project Chromix</p>
     </footer>
 
     <script src="{% static 'main/js/script.js' %}?v=2"></script>
