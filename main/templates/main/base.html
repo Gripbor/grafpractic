@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}myapp{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-logo-link" href="{% url 'index' %}" aria-label="На главную">
+            <img class="site-logo" src="{% static 'main/img/logo.svg' %}" alt="Логотип myapp">
+        </a>
+        <nav class="site-nav" id="site-nav">
+            <a class="nav-btn{% if request.resolver_match.url_name == 'cotalog' %} active{% endif %}" href="{% url 'cotalog' %}">Палитры</a>
+            <a class="nav-btn{% if request.resolver_match.url_name == 'color' %} active{% endif %}" href="{% url 'color' %}">Цвет</a>
+            <a class="nav-btn{% if request.resolver_match.url_name == 'info' %} active{% endif %}" href="{% url 'info' %}">Информация</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Django project myapp</p>
+    </footer>
+
+    <script src="{% static 'main/js/script.js' %}?v=2"></script>
+</body>
+</html>
