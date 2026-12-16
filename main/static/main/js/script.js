@@ -408,6 +408,407 @@
             reindex();
         }
 
+        const copyText = async (text) => {
+            if (navigator.clipboard && window.isSecureContext) {
+                const done = await navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+                if (done) {
+                    return true;
+                }
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (error) {
+                copied = false;
+            }
+            textarea.remove();
+            return copied;
+        };
+
+        const copyHexLabel = async (label) => {
+            const hex = label.dataset.hex || label.textContent.trim();
+            if (!hex) {
+                return;
+            }
+            const copied = await copyText(hex);
+            if (!copied) {
+                return;
+            }
+            label.dataset.hex = hex;
+            label.textContent = 'Скопировано';
+            clearTimeout(label._copyTimer);
+            label._copyTimer = setTimeout(() => {
+                label.textContent = hex;
+            }, 1200);
+        };
+
+        document.addEventListener('click', (event) => {
+            const hexLabel = event.target.closest('.palette-color .palette-hex');
+            if (hexLabel) {
+                copyHexLabel(hexLabel);
+            }
+        });
+
+        const wheel = document.getElementById('color-wheel');
+
+        if (wheel && wheel.getContext) {
+            const wheelCtx = wheel.getContext('2d');
+            const mainSwatch = document.getElementById('color-main-swatch');
+            const mainHex = document.getElementById('color-main-hex');
+            const paletteEl = document.getElementById('color-palette');
+            const schemesEl = document.getElementById('color-schemes');
+            const copyBtn = document.getElementById('color-copy');
+            const lightnessEl = document.getElementById('color-lightness');
+            const lightnessMarker = document.getElementById('color-lightness-marker');
+
+            let baseHue = 245;
+            let baseSat = 70;
+            let baseLight = 50;
+            let scheme = 'mono';
+            let currentPalette = [];
+            let wheelImage = null;
+
+            const limit = (value, min, max) => Math.min(max, Math.max(min, value));
+
+            const hexPart = (value) => ('0' + value.toString(16)).slice(-2);
+
+            const hslToRgb = (h, s, l) => {
+                const hue = ((h % 360) + 360) % 360;
+                const sat = limit(s, 0, 100) / 100;
+                const lig = limit(l, 0, 100) / 100;
+                const c = (1 - Math.abs(2 * lig - 1)) * sat;
+                const x = c * (1 - Math.abs((hue / 60) % 2 - 1));
+                const m = lig - c / 2;
+                let r = 0;
+                let g = 0;
+                let b = 0;
+                if (hue < 60) {
+                    r = c;
+                    g = x;
+                } else if (hue < 120) {
+                    r = x;
+                    g = c;
+                } else if (hue < 180) {
+                    g = c;
+                    b = x;
+                } else if (hue < 240) {
+                    g = x;
+                    b = c;
+                } else if (hue < 300) {
+                    r = x;
+                    b = c;
+                } else {
+                    r = c;
+                    b = x;
+                }
+                return {
+                    r: Math.round((r + m) * 255),
+                    g: Math.round((g + m) * 255),
+                    b: Math.round((b + m) * 255),
+                };
+            };
+
+            const hslToHex = (h, s, l) => {
+                const rgb = hslToRgb(h, s, l);
+                return '#' + hexPart(limit(rgb.r, 0, 255)) + hexPart(limit(rgb.g, 0, 255)) + hexPart(limit(rgb.b, 0, 255));
+            };
+
+            const isLightColor = (hex) => {
+                const value = hex.replace('#', '');
+                const r = parseInt(value.slice(0, 2), 16);
+                const g = parseInt(value.slice(2, 4), 16);
+                const b = parseInt(value.slice(4, 6), 16);
+                return (0.299 * r + 0.587 * g + 0.114 * b) >= 128;
+            };
+
+            const schemeHues = (h) => {
+                if (scheme === 'mono') {
+                    return [h];
+                }
+                if (scheme === 'contrast') {
+                    return [h, (h + 180) % 360];
+                }
+                if (scheme === 'triad') {
+                    return [h, (h + 120) % 360, (h + 240) % 360];
+                }
+                return [h, (h + 90) % 360, (h + 180) % 360, (h + 270) % 360];
+            };
+
+            const schemeColors = (h, s, l) => {
+                if (scheme === 'mono') {
+                    return [30, 45, 60, 75, 88].map(level => hslToHex(h, s, level));
+                }
+                if (scheme === 'contrast') {
+                    const other = (h + 180) % 360;
+                    const second = l < 50 ? Math.min(85, l + 20) : Math.max(15, l - 20);
+                    return [hslToHex(h, s, l), hslToHex(other, s, l), hslToHex(h, s, second), hslToHex(other, s, second)];
+                }
+                if (scheme === 'triad') {
+                    return [hslToHex(h, s, l), hslToHex((h + 120) % 360, s, l), hslToHex((h + 240) % 360, s, l)];
+                }
+                return [hslToHex(h, s, l), hslToHex((h + 90) % 360, s, l), hslToHex((h + 180) % 360, s, l), hslToHex((h + 270) % 360, s, l)];
+            };
+
+            const drawWheel = () => {
+                const size = wheel.width;
+                const c = size / 2;
+                const radius = c - 2;
+                const image = wheelCtx.createImageData(size, size);
+                const data = image.data;
+                for (let y = 0; y < size; y++) {
+                    for (let x = 0; x < size; x++) {
+                        const dx = x - c;
+                        const dy = y - c;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const index = (y * size + x) * 4;
+                        if (dist <= radius) {
+                            const hue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+                            const sat = (dist / radius) * 100;
+                            const rgb = hslToRgb(hue, sat, baseLight);
+                            data[index] = rgb.r;
+                            data[index + 1] = rgb.g;
+                            data[index + 2] = rgb.b;
+                            data[index + 3] = 255;
+                        } else {
+                            data[index + 3] = 0;
+                        }
+                    }
+                }
+                wheelImage = image;
+                wheelCtx.putImageData(image, 0, 0);
+            };
+
+            const drawMarkers = () => {
+                if (!wheelImage) {
+                    return;
+                }
+                wheelCtx.putImageData(wheelImage, 0, 0);
+                const size = wheel.width;
+                const c = size / 2;
+                const radius = c - 2;
+                const hues = schemeHues(baseHue);
+                hues.forEach((hue, index) => {
+                    const angle = hue * Math.PI / 180;
+                    const x = c + Math.cos(angle) * (baseSat / 100) * radius;
+                    const y = c + Math.sin(angle) * (baseSat / 100) * radius;
+                    wheelCtx.beginPath();
+                    wheelCtx.arc(x, y, index === 0 ? 10 : 7, 0, Math.PI * 2);
+                    wheelCtx.fillStyle = hslToHex(hue, baseSat, baseLight);
+                    wheelCtx.fill();
+                    wheelCtx.lineWidth = index === 0 ? 3 : 2;
+                    wheelCtx.strokeStyle = '#ffffff';
+                    wheelCtx.stroke();
+                });
+            };
+
+            const updateColorPage = () => {
+                const mainColor = hslToHex(baseHue, baseSat, baseLight);
+                if (mainHex) {
+                    mainHex.textContent = mainColor.toUpperCase();
+                }
+                if (mainSwatch) {
+                    mainSwatch.style.backgroundColor = mainColor;
+                }
+
+                if (lightnessEl) {
+                    lightnessEl.style.background = 'linear-gradient(to right, hsl(' + baseHue + ', ' + baseSat + '%, 0%), hsl(' + baseHue + ', ' + baseSat + '%, 50%), hsl(' + baseHue + ', ' + baseSat + '%, 100%))';
+                }
+                if (lightnessMarker) {
+                    lightnessMarker.style.left = baseLight + '%';
+                    lightnessMarker.style.backgroundColor = mainColor;
+                }
+
+                currentPalette = schemeColors(baseHue, baseSat, baseLight);
+                if (paletteEl) {
+                    paletteEl.innerHTML = '';
+                    currentPalette.forEach(color => {
+                        const row = document.createElement('div');
+                        row.className = 'color-palette-row';
+                        row.style.backgroundColor = color;
+                        const label = document.createElement('span');
+                        label.className = 'color-palette-hex';
+                        label.textContent = color.toUpperCase();
+                        label.style.color = isLightColor(color) ? '#000000' : '#ffffff';
+                        row.appendChild(label);
+                        paletteEl.appendChild(row);
+                    });
+                }
+                drawMarkers();
+            };
+
+            let targetHue = baseHue;
+            let targetSat = baseSat;
+            let animationTimer = null;
+            let wheelDragging = false;
+
+            const animateWheel = () => {
+                const deltaHue = ((targetHue - baseHue + 540) % 360) - 180;
+                const deltaSat = targetSat - baseSat;
+
+                if (Math.abs(deltaHue) < 0.05 && Math.abs(deltaSat) < 0.05) {
+                    baseHue = ((targetHue % 360) + 360) % 360;
+                    baseSat = targetSat;
+                    updateColorPage();
+                    animationTimer = null;
+                    return;
+                }
+
+                baseHue = (baseHue + deltaHue * 0.25 + 360) % 360;
+                baseSat += deltaSat * 0.25;
+                updateColorPage();
+                animationTimer = setTimeout(animateWheel, 16);
+            };
+
+            const startWheelAnimation = () => {
+                if (animationTimer === null) {
+                    animationTimer = setTimeout(animateWheel, 16);
+                }
+            };
+
+            const setWheelTargetFromEvent = (event) => {
+                const rect = wheel.getBoundingClientRect();
+                const x = (event.clientX - rect.left) * (wheel.width / rect.width);
+                const y = (event.clientY - rect.top) * (wheel.height / rect.height);
+                const size = wheel.width;
+                const c = size / 2;
+                const radius = c - 2;
+                const dx = x - c;
+                const dy = y - c;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                targetHue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+                targetSat = Math.min(100, (dist / radius) * 100);
+                startWheelAnimation();
+            };
+
+            const endWheelDrag = (event) => {
+                wheelDragging = false;
+                if (event && wheel.hasPointerCapture && wheel.hasPointerCapture(event.pointerId)) {
+                    wheel.releasePointerCapture(event.pointerId);
+                }
+            };
+
+            wheel.addEventListener('pointerdown', (event) => {
+                event.preventDefault();
+                wheelDragging = true;
+                if (wheel.setPointerCapture) {
+                    try {
+                        wheel.setPointerCapture(event.pointerId);
+                    } catch (error) {
+                        /* пусто */
+                    }
+                }
+                setWheelTargetFromEvent(event);
+            });
+
+            wheel.addEventListener('pointermove', (event) => {
+                if (wheelDragging) {
+                    setWheelTargetFromEvent(event);
+                }
+            });
+
+            wheel.addEventListener('pointerup', endWheelDrag);
+            wheel.addEventListener('pointercancel', endWheelDrag);
+
+            window.addEventListener('pointerup', () => {
+                wheelDragging = false;
+            });
+
+            wheel.addEventListener('click', (event) => {
+                setWheelTargetFromEvent(event);
+            });
+
+            if (schemesEl) {
+                schemesEl.addEventListener('click', (event) => {
+                    const schemeBtn = event.target.closest('.color-scheme-btn');
+                    if (!schemeBtn) {
+                        return;
+                    }
+                    scheme = schemeBtn.dataset.scheme;
+                    Array.from(schemesEl.querySelectorAll('.color-scheme-btn')).forEach(btn => {
+                        btn.classList.toggle('active', btn === schemeBtn);
+                    });
+                    updateColorPage();
+                });
+            }
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async () => {
+                    const text = currentPalette.map(color => color.toUpperCase()).join(', ');
+                    const copied = await copyText(text);
+                    if (!copied) {
+                        return;
+                    }
+                    copyBtn.textContent = 'Скопировано';
+                    clearTimeout(copyBtn._copyTimer);
+                    copyBtn._copyTimer = setTimeout(() => {
+                        copyBtn.textContent = 'Скопировать палитру';
+                    }, 1200);
+                });
+            }
+
+            if (paletteEl) {
+                paletteEl.addEventListener('click', async (event) => {
+                    const label = event.target.closest('.color-palette-hex');
+                    if (!label) {
+                        return;
+                    }
+                    const hex = label.dataset.hex || label.textContent.trim();
+                    if (!hex) {
+                        return;
+                    }
+                    const copied = await copyText(hex);
+                    if (!copied) {
+                        return;
+                    }
+                    label.dataset.hex = hex;
+                    label.textContent = 'Скопировано';
+                    clearTimeout(label._copyTimer);
+                    label._copyTimer = setTimeout(() => {
+                        label.textContent = hex;
+                    }, 1200);
+                });
+            }
+
+            const setLightnessFromEvent = (event) => {
+                if (!lightnessEl) {
+                    return;
+                }
+                const rect = lightnessEl.getBoundingClientRect();
+                const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+                baseLight = Math.round(ratio * 100);
+                updateColorPage();
+            };
+
+            if (lightnessEl) {
+                lightnessEl.addEventListener('click', setLightnessFromEvent);
+                lightnessEl.addEventListener('pointerdown', (event) => {
+                    if (lightnessEl.setPointerCapture) {
+                        try {
+                            lightnessEl.setPointerCapture(event.pointerId);
+                        } catch (error) {
+                            /* пусто */
+                        }
+                    }
+                    setLightnessFromEvent(event);
+                });
+                lightnessEl.addEventListener('pointermove', (event) => {
+                    if (event.buttons === 1) {
+                        setLightnessFromEvent(event);
+                    }
+                });
+            }
+
+            drawWheel();
+            updateColorPage();
+        }
+
         const button = document.getElementById('check-btn');
         const result = document.getElementById('js-result');
 

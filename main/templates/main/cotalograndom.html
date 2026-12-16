@@ -1,0 +1,64 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Случайные палитры — Chromix{% endblock %}
+
+{% block main %}
+<div class="cotalog-layout">
+    <aside class="cotalog-sidebar">
+        <nav class="cotalog-nav">
+            <a class="cotalog-nav-btn" href="{% url 'cotalog' %}">
+                <svg class="cotalog-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+                    <path d="M19 16l.7 2.1L22 19l-2.3.9L19 22l-.7-2.1L16 19l2.3-.9L19 16z"/>
+                </svg>
+                <span class="cotalog-nav-text">Новые</span>
+            </a>
+            <a class="cotalog-nav-btn active" href="{% url 'cotalograndom' %}">
+                <svg class="cotalog-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span class="cotalog-nav-text">Случайные</span>
+            </a>
+            <button class="cotalog-nav-btn" type="button">
+                <svg class="cotalog-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 12l10 5 10-5"/>
+                    <path d="M2 17l10 5 10-5"/>
+                </svg>
+                <span class="cotalog-nav-text">Коллекция</span>
+            </button>
+            <a class="cotalog-nav-btn" href="{% url 'cotalogchange' %}">
+                <svg class="cotalog-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <span class="cotalog-nav-text">Создать</span>
+            </a>
+        </nav>
+    </aside>
+    <section class="cotalog-main">
+        <h1 class="cotalog-title">Случайные палитры</h1>
+        {% if palettes %}
+        <div class="palettes-grid">
+            {% for palette in palettes %}
+            <article class="palette-card">
+                <div class="palette-colors">
+                    {% for color in palette.colors %}
+                    <div class="palette-color" style="background-color: {{ color }};">
+                        <span class="palette-hex">{{ color|upper }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="palettes-empty">Пока нет созданных палитр.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

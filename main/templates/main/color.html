@@ -1,5 +1,40 @@
 {% extends 'main/base.html' %}
 
-{% block title %}Color — Chromix{% endblock %}
+{% block title %}Цветовой Круг — Chromix{% endblock %}
 
-{% block content %}{% endblock %}
+{% block main %}
+<div class="color-page">
+    <h1 class="cotalog-title">Цветовой Круг</h1>
+    <div class="color-layout">
+        <div class="color-controls">
+            <div class="color-field">
+                <span class="color-label">Основной цвет</span>
+                <div class="color-main">
+                    <span class="color-swatch" id="color-main-swatch"></span>
+                    <span class="color-main-hex" id="color-main-hex">#3932CE</span>
+                </div>
+            </div>
+            <div class="color-field">
+                <span class="color-label">Цветовое сочетание</span>
+                <div class="color-schemes" id="color-schemes">
+                    <button class="color-scheme-btn active" type="button" data-scheme="mono">Моно</button>
+                    <button class="color-scheme-btn" type="button" data-scheme="contrast">Контраст</button>
+                    <button class="color-scheme-btn" type="button" data-scheme="triad">Триада</button>
+                    <button class="color-scheme-btn" type="button" data-scheme="tetrad">Тетрада</button>
+                </div>
+            </div>
+            <div class="color-field">
+                <span class="color-label">Палитра</span>
+                <div class="color-palette" id="color-palette"></div>
+            </div>
+            <button class="color-copy-btn" id="color-copy" type="button">Скопировать палитру</button>
+        </div>
+        <div class="color-wheel-wrap">
+            <canvas class="color-wheel" id="color-wheel" width="470" height="470" aria-label="Цветовой круг"></canvas>
+            <div class="color-lightness" id="color-lightness">
+                <div class="color-lightness-marker" id="color-lightness-marker"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

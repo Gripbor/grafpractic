@@ -1,5 +1,30 @@
 {% extends 'main/base.html' %}
+{% load static %}
 
-{% block title %}Info — Chromix{% endblock %}
+{% block title %}Информация — Chromix{% endblock %}
 
-{% block content %}{% endblock %}
+{% block main %}
+<div class="info-page">
+    <h1 class="info-title">Информация Для Работы с Цветом</h1>
+    <p class="info-subtitle">Советы по работе с цветом для дизайнеров, SMM-специалистов и маркетологов</p>
+    <h2 class="info-title info-title-topics">Темы</h2>
+    <div class="info-cards">
+        <article class="info-card">
+            <img class="info-card-photo" src="{% static 'main/img/info-card-1.jpg' %}" alt="Цветовой круг Иттена">
+            <h3 class="info-card-title">Цветовой круг Иттена</h3>
+        </article>
+        <article class="info-card">
+            <img class="info-card-photo" src="{% static 'main/img/info-card-2.jpg' %}" alt="Теплые и холодные цвета">
+            <h3 class="info-card-title">Теплые и холодные цвета</h3>
+        </article>
+        <article class="info-card">
+            <img class="info-card-photo" src="{% static 'main/img/info-card-3.jpg' %}" alt="Цветовые модели: RGB, CMYK, HSB">
+            <h3 class="info-card-title">Цветовые модели: RGB, CMYK, HSB</h3>
+        </article>
+        <article class="info-card">
+            <img class="info-card-photo" src="{% static 'main/img/info-card-4.jpg' %}" alt="Градиент">
+            <h3 class="info-card-title">Градиент</h3>
+        </article>
+    </div>
+</div>
+{% endblock %}
