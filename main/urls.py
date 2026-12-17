@@ -9,4 +9,5 @@ urlpatterns = [
     path('cotalograndom/', views.cotalograndom, name='cotalograndom'),
     path('color/', views.color, name='color'),
     path('info/', views.info, name='info'),
+    path('info/<slug:slug>/', views.info_topic, name='info_topic'),
 ]

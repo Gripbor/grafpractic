@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <g fill="#141414" stroke="#2e2e2e">
+    <rect x="18" y="46" width="100" height="150" rx="8"/>
+    <rect x="130" y="46" width="100" height="150" rx="8"/>
+    <rect x="242" y="46" width="100" height="150" rx="8"/>
+  </g>
+  <rect x="38" y="68" width="60" height="40" rx="4" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <line x1="68" y1="108" x2="68" y2="120" stroke="#ffffff" stroke-width="3"/>
+  <line x1="52" y1="120" x2="84" y2="120" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="54" cy="88" r="5" fill="#FF0000"/>
+  <circle cx="68" cy="88" r="5" fill="#00FF00"/>
+  <circle cx="82" cy="88" r="5" fill="#0000FF"/>
+  <rect x="150" y="66" width="60" height="72" rx="4" fill="#F5F5F5"/>
+  <circle cx="164" cy="120" r="5" fill="#00CFFF"/>
+  <circle cx="176" cy="120" r="5" fill="#FF2D9A"/>
+  <circle cx="188" cy="120" r="5" fill="#FFE600"/>
+  <circle cx="200" cy="120" r="5" fill="#1A1A1A"/>
+  <line x1="160" y1="82" x2="200" y2="82" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
+  <line x1="160" y1="92" x2="190" y2="92" stroke="#d4d4d4" stroke-width="3" stroke-linecap="round"/>
+  <rect x="262" y="68" width="60" height="48" rx="10" fill="#262626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="278" cy="84" r="6" fill="#FF3B30"/>
+  <circle cx="292" cy="84" r="6" fill="#FFD500"/>
+  <circle cx="306" cy="84" r="6" fill="#34C759"/>
+  <circle cx="278" cy="100" r="6" fill="#00E0FF"/>
+  <circle cx="292" cy="100" r="6" fill="#1E4CFF"/>
+  <text x="68" y="168" text-anchor="middle" fill="#cfcfcf" font-family="Arial, sans-serif" font-size="13">Экран</text>
+  <text x="180" y="168" text-anchor="middle" fill="#cfcfcf" font-family="Arial, sans-serif" font-size="13">Печать</text>
+  <text x="292" y="168" text-anchor="middle" fill="#cfcfcf" font-family="Arial, sans-serif" font-size="13">Подбор</text>
+  <text x="68" y="186" text-anchor="middle" fill="#7a7a7a" font-family="Arial, sans-serif" font-size="11">RGB</text>
+  <text x="180" y="186" text-anchor="middle" fill="#7a7a7a" font-family="Arial, sans-serif" font-size="11">CMYK</text>
+  <text x="292" y="186" text-anchor="middle" fill="#7a7a7a" font-family="Arial, sans-serif" font-size="11">HSB</text>
+  <text x="180" y="220" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Модель выбирают под задачу и среду</text>
+</svg>

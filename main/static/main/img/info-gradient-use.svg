@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A00FF"/>
+      <stop offset="0.4" stop-color="#0066FF"/>
+      <stop offset="0.75" stop-color="#00E0FF"/>
+      <stop offset="1" stop-color="#FFE600"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <rect x="24" y="28" width="312" height="156" rx="10" fill="url(#hero)"/>
+  <rect x="48" y="54" width="146" height="13" rx="6" fill="#ffffff" opacity="0.95"/>
+  <rect x="48" y="78" width="184" height="7" rx="3" fill="#ffffff" opacity="0.7"/>
+  <rect x="48" y="92" width="140" height="7" rx="3" fill="#ffffff" opacity="0.7"/>
+  <rect x="48" y="118" width="96" height="32" rx="6" fill="#161616" opacity="0.8"/>
+  <text x="96" y="139" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="12">Кнопка</text>
+  <text x="180" y="220" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Hero-блок с градиентным фоном</text>
+</svg>

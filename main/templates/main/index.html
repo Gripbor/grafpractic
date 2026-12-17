@@ -1,10 +1,126 @@
 {% extends 'main/base.html' %}
+{% load static %}
 
 {% block title %}Главная — Chromix{% endblock %}
 
-{% block content %}
-<h2 id="greeting">Проект Chromix работает</h2>
-<p>Приложение <strong>main</strong> подключено, шаблоны, стили и скрипты на месте.</p>
-<button id="check-btn" type="button">Проверить JS</button>
-<p id="js-result"></p>
+{% block main %}
+<section class="home-slider" id="home-slider" aria-label="Возможности Chromix">
+    <div class="home-slider-viewport">
+        <article class="home-slide is-active">
+            <div class="home-slide-text">
+                <h2 class="home-slide-title">Подбор цвета</h2>
+                <p class="home-slide-subtitle">Выбирайте оттенок на цветовом круге, настраивайте светлоту и смотрите готовые сочетания — моно, контраст, триада и тетрада.</p>
+                <a class="home-slide-link" href="{% url 'color' %}">Подобрать цвет</a>
+            </div>
+            <div class="home-slide-media">
+                <img class="home-slide-photo" src="{% static 'main/img/home-slide-picker.jpg' %}" alt="Художник смешивает краски на палитре">
+            </div>
+        </article>
+        <article class="home-slide">
+            <div class="home-slide-text">
+                <h2 class="home-slide-title">Просмотр палитр</h2>
+                <p class="home-slide-subtitle">Готовые палитры сообщества для вдохновения: листайте каталог, находите нужные сочетания и копируйте HEX-коды в один клик.</p>
+                <a class="home-slide-link" href="{% url 'cotalog' %}">Смотреть палитры</a>
+            </div>
+            <div class="home-slide-media">
+                <img class="home-slide-photo" src="{% static 'main/img/home-slide-palettes.jpg' %}" alt="Разноцветные фасады домов на улице">
+            </div>
+        </article>
+        <article class="home-slide">
+            <div class="home-slide-text">
+                <h2 class="home-slide-title">Обучение</h2>
+                <p class="home-slide-subtitle">Основы работы с цветом: круг Иттена, тёплые и холодные оттенки, модели RGB, CMYK и HSB, градиенты.</p>
+                <a class="home-slide-link" href="{% url 'info' %}">Перейти к обучению</a>
+            </div>
+            <div class="home-slide-media">
+                <img class="home-slide-photo" src="{% static 'main/img/home-slide-learn.jpg' %}" alt="Мольберт, кисти и краски в мастерской">
+            </div>
+        </article>
+    </div>
+    <div class="home-slider-controls">
+        <button class="home-slider-arrow" type="button" data-slider-prev aria-label="Предыдущий слайд">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="home-slider-dots" role="tablist" aria-label="Слайды">
+            <button class="home-slider-dot is-active" type="button" data-slide-to="0" aria-label="Слайд 1"></button>
+            <button class="home-slider-dot" type="button" data-slide-to="1" aria-label="Слайд 2"></button>
+            <button class="home-slider-dot" type="button" data-slide-to="2" aria-label="Слайд 3"></button>
+        </div>
+        <button class="home-slider-arrow" type="button" data-slider-next aria-label="Следующий слайд">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+</section>
+
+<section class="home-block home-color">
+    <div class="home-split">
+        <div class="home-block-text">
+            <h2 class="home-block-title">Подбирайте нужные цвета</h2>
+            <p class="home-block-subtitle">На странице Цвет можно выбрать цвет на круге, изменить светлоту, посмотреть сочетания моно, контраст, триада и тетрада, а так же скопировать готовую палитру.</p>
+            <a class="home-cta" href="{% url 'color' %}">Подобрать цвет</a>
+        </div>
+        <div class="home-wheel-demo" aria-hidden="true">
+            <div class="home-wheel" id="home-wheel">
+                <div class="home-wheel-hole"></div>
+                <div class="home-wheel-marker" id="home-wheel-marker"></div>
+            </div>
+            <div class="home-wheel-codes" id="home-wheel-codes">
+                <div class="home-wheel-code"><span class="home-wheel-swatch"></span><span class="home-wheel-hex">#000000</span></div>
+                <div class="home-wheel-code"><span class="home-wheel-swatch"></span><span class="home-wheel-hex">#000000</span></div>
+                <div class="home-wheel-code"><span class="home-wheel-swatch"></span><span class="home-wheel-hex">#000000</span></div>
+                <div class="home-wheel-code"><span class="home-wheel-swatch"></span><span class="home-wheel-hex">#000000</span></div>
+                <div class="home-wheel-code"><span class="home-wheel-swatch"></span><span class="home-wheel-hex">#000000</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-block home-palettes">
+    <div class="home-split">
+        <div class="home-block-text">
+            <h2 class="home-block-title">Создавайте собственные палитры</h2>
+            <p class="home-block-subtitle">Создавайте и делитесь с другими собственными палитрами цветов.</p>
+            <a class="home-cta" href="{% url 'cotalogchange' %}">Создать палитру</a>
+        </div>
+        <div class="home-palettes-demo" aria-hidden="true">
+            <div class="home-palette">
+                <span class="home-palette-color" style="background: #E63946" title="#E63946"></span>
+                <span class="home-palette-color" style="background: #F4A261" title="#F4A261"></span>
+                <span class="home-palette-color" style="background: #2A9D8F" title="#2A9D8F"></span>
+                <span class="home-palette-color" style="background: #264653" title="#264653"></span>
+            </div>
+            <div class="home-palette">
+                <span class="home-palette-color" style="background: #FFB703" title="#FFB703"></span>
+                <span class="home-palette-color" style="background: #FB8500" title="#FB8500"></span>
+                <span class="home-palette-color" style="background: #219EBC" title="#219EBC"></span>
+                <span class="home-palette-color" style="background: #023047" title="#023047"></span>
+                <span class="home-palette-color" style="background: #8ECAE6" title="#8ECAE6"></span>
+            </div>
+            <div class="home-palette">
+                <span class="home-palette-color" style="background: #CDB4DB" title="#CDB4DB"></span>
+                <span class="home-palette-color" style="background: #FFC8DD" title="#FFC8DD"></span>
+                <span class="home-palette-color" style="background: #FFAFCC" title="#FFAFCC"></span>
+                <span class="home-palette-color" style="background: #BDE0FE" title="#BDE0FE"></span>
+                <span class="home-palette-color" style="background: #A2D2FF" title="#A2D2FF"></span>
+                <span class="home-palette-color" style="background: #6D6AF8" title="#6D6AF8"></span>
+            </div>
+            <div class="home-palette">
+                <span class="home-palette-color" style="background: #00F5D4" title="#00F5D4"></span>
+                <span class="home-palette-color" style="background: #00BBF9" title="#00BBF9"></span>
+                <span class="home-palette-color" style="background: #9B5DE5" title="#9B5DE5"></span>
+                <span class="home-palette-color" style="background: #F15BB5" title="#F15BB5"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-block home-info">
+    <div class="info-page">
+        {% include 'main/info-content.html' %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'main/js/home.js' %}?v=2"></script>
 {% endblock %}

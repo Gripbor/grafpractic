@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <g transform="translate(120 112)">
+    <g stroke="#FF9D00" stroke-width="6" stroke-linecap="round">
+      <line x1="0" y1="-54" x2="0" y2="-70"/>
+      <line x1="54" y1="0" x2="70" y2="0"/>
+      <line x1="0" y1="54" x2="0" y2="70"/>
+      <line x1="-54" y1="0" x2="-70" y2="0"/>
+      <line x1="38" y1="-38" x2="49" y2="-49"/>
+      <line x1="38" y1="38" x2="49" y2="49"/>
+      <line x1="-38" y1="-38" x2="-49" y2="-49"/>
+      <line x1="-38" y1="38" x2="-49" y2="49"/>
+    </g>
+    <circle r="38" fill="#FFD500"/>
+  </g>
+  <rect x="210" y="54" width="116" height="24" rx="6" fill="#FFD500"/>
+  <rect x="210" y="88" width="116" height="24" rx="6" fill="#FF9D00"/>
+  <rect x="210" y="122" width="116" height="24" rx="6" fill="#FF7A00"/>
+  <rect x="210" y="156" width="116" height="24" rx="6" fill="#FF3B30"/>
+  <text x="180" y="218" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Энергия · внимание · аппетит</text>
+</svg>

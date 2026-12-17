@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <defs>
+    <linearGradient id="temp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1E4CFF"/>
+      <stop offset="0.3" stop-color="#00E0FF"/>
+      <stop offset="0.52" stop-color="#34C759"/>
+      <stop offset="0.74" stop-color="#FFD500"/>
+      <stop offset="1" stop-color="#FF3B30"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <text x="30" y="78" fill="#8CC8FF" font-family="Arial, sans-serif" font-size="14">Холодные</text>
+  <text x="330" y="78" text-anchor="end" fill="#FFB08A" font-family="Arial, sans-serif" font-size="14">Тёплые</text>
+  <rect x="30" y="96" width="300" height="48" rx="24" fill="url(#temp)"/>
+  <circle cx="30" cy="120" r="13" fill="#1c1c1c" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="330" cy="120" r="13" fill="#1c1c1c" stroke="#ffffff" stroke-width="3"/>
+  <text x="180" y="188" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Температура цвета меняется от холодных оттенков к тёплым</text>
+</svg>

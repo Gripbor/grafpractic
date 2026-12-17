@@ -16,7 +16,7 @@
         <nav class="site-nav" id="site-nav">
             <a class="nav-btn{% if request.resolver_match.url_name == 'cotalog' or request.resolver_match.url_name == 'cotalograndom' or request.resolver_match.url_name == 'cotalogchange' %} active{% endif %}" href="{% url 'cotalog' %}">Палитры</a>
             <a class="nav-btn{% if request.resolver_match.url_name == 'color' %} active{% endif %}" href="{% url 'color' %}">Цвет</a>
-            <a class="nav-btn{% if request.resolver_match.url_name == 'info' %} active{% endif %}" href="{% url 'info' %}">Информация</a>
+            <a class="nav-btn{% if request.resolver_match.url_name == 'info' or request.resolver_match.url_name == 'info_topic' %} active{% endif %}" href="{% url 'info' %}">Информация</a>
         </nav>
         <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
             <span></span>
@@ -32,9 +32,11 @@
     {% endblock %}
 
     <footer class="site-footer">
-        <p>Django project Chromix</p>
+        <img class="site-footer-logo" src="{% static 'main/img/logo3.svg' %}" alt="Логотип Chromix">
+        
     </footer>
 
     <script src="{% static 'main/js/script.js' %}?v=2"></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

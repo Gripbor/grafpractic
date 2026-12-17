@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <defs>
+    <linearGradient id="hue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF3B30"/>
+      <stop offset="0.2" stop-color="#FFD500"/>
+      <stop offset="0.4" stop-color="#34C759"/>
+      <stop offset="0.6" stop-color="#00E0FF"/>
+      <stop offset="0.8" stop-color="#1E4CFF"/>
+      <stop offset="1" stop-color="#C800FF"/>
+    </linearGradient>
+    <linearGradient id="sat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#555555"/>
+      <stop offset="1" stop-color="#FF3B30"/>
+    </linearGradient>
+    <linearGradient id="bright" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#FFD500"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <g transform="translate(98 112)" fill="none" stroke-width="28">
+    <circle r="48" stroke="#FF3B30" stroke-dasharray="50.27 251.33" stroke-dashoffset="0"/>
+    <circle r="48" stroke="#FFD500" stroke-dasharray="50.27 251.33" stroke-dashoffset="-50.27"/>
+    <circle r="48" stroke="#34C759" stroke-dasharray="50.27 251.33" stroke-dashoffset="-100.53"/>
+    <circle r="48" stroke="#00E0FF" stroke-dasharray="50.27 251.33" stroke-dashoffset="-150.8"/>
+    <circle r="48" stroke="#1E4CFF" stroke-dasharray="50.27 251.33" stroke-dashoffset="-201.06"/>
+    <circle r="48" stroke="#C800FF" stroke-dasharray="50.27 251.33" stroke-dashoffset="-251.33"/>
+  </g>
+  <circle cx="98" cy="112" r="34" fill="#1c1c1c"/>
+  <text x="184" y="64" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="13">H</text>
+  <rect x="204" y="52" width="128" height="12" rx="6" fill="url(#hue)"/>
+  <circle cx="286" cy="58" r="9" fill="#ffffff" stroke="#1c1c1c" stroke-width="2"/>
+  <text x="184" y="114" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="13">S</text>
+  <rect x="204" y="102" width="128" height="12" rx="6" fill="url(#sat)"/>
+  <circle cx="302" cy="108" r="9" fill="#ffffff" stroke="#1c1c1c" stroke-width="2"/>
+  <text x="184" y="164" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="13">B</text>
+  <rect x="204" y="152" width="128" height="12" rx="6" fill="url(#bright)"/>
+  <circle cx="270" cy="158" r="9" fill="#ffffff" stroke="#1c1c1c" stroke-width="2"/>
+  <text x="180" y="216" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">HSB: тон · насыщенность · яркость</text>
+</svg>

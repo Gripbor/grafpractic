@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240">
+  <defs>
+    <linearGradient id="glin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A00FF"/>
+      <stop offset="0.5" stop-color="#00E0FF"/>
+      <stop offset="1" stop-color="#FFE600"/>
+    </linearGradient>
+    <radialGradient id="grad" cx="0.35" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#FFE600"/>
+      <stop offset="0.4" stop-color="#FF2D9A"/>
+      <stop offset="0.75" stop-color="#7A00FF"/>
+      <stop offset="1" stop-color="#161616"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="240" rx="12" fill="#1c1c1c"/>
+  <rect x="1" y="1" width="358" height="238" rx="11" fill="none" stroke="#2e2e2e"/>
+  <rect x="18" y="40" width="94" height="94" rx="8" fill="url(#glin)"/>
+  <rect x="133" y="40" width="94" height="94" rx="8" fill="url(#grad)"/>
+  <rect x="248" y="40" width="94" height="94" rx="8" fill="#262626"/>
+  <g transform="translate(295 87)" fill="none" stroke-width="30">
+    <circle r="32" stroke="#FF3B30" stroke-dasharray="33.51 167.55" stroke-dashoffset="0"/>
+    <circle r="32" stroke="#FFD500" stroke-dasharray="33.51 167.55" stroke-dashoffset="-33.51"/>
+    <circle r="32" stroke="#34C759" stroke-dasharray="33.51 167.55" stroke-dashoffset="-67.02"/>
+    <circle r="32" stroke="#00E0FF" stroke-dasharray="33.51 167.55" stroke-dashoffset="-100.53"/>
+    <circle r="32" stroke="#1E4CFF" stroke-dasharray="33.51 167.55" stroke-dashoffset="-134.04"/>
+    <circle r="32" stroke="#C800FF" stroke-dasharray="33.51 167.55" stroke-dashoffset="-167.55"/>
+  </g>
+  <circle cx="295" cy="87" r="18" fill="#1c1c1c"/>
+  <text x="65" y="160" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Линейный</text>
+  <text x="180" y="160" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Радиальный</text>
+  <text x="295" y="160" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="12">Конический</text>
+  <text x="180" y="206" text-anchor="middle" fill="#7a7a7a" font-family="Arial, sans-serif" font-size="11">Форма и направление перехода</text>
+</svg>

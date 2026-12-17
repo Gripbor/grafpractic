@@ -1,0 +1,12 @@
+{% load static %}
+<h1 class="info-title">Информация Для Работы с Цветом</h1>
+<p class="info-subtitle">Советы по работе с цветом для дизайнеров, SMM-специалистов и маркетологов</p>
+<h2 class="info-title info-title-topics"></h2>
+<div class="info-cards">
+    {% for topic in topics %}
+    <a class="info-card" href="{% url 'info_topic' topic.slug %}">
+        <img class="info-card-photo" src="{% static topic.image %}" alt="{{ topic.image_alt }}">
+        <h3 class="info-card-title">{{ topic.title }}</h3>
+    </a>
+    {% endfor %}
+</div>

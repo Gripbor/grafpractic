@@ -1,0 +1,117 @@
+﻿{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ topic.title }} — Chromix{% endblock %}
+
+{% block main %}
+<div class="info-page info-topic-page">
+    <a class="info-back" href="{% url 'info' %}">← Все темы</a>
+    <div class="info-topic-hero">
+        <div class="info-topic-intro">
+            <h1 class="info-title">{{ topic.title }}</h1>
+            <p class="info-subtitle">{{ topic.subtitle }}</p>
+            <p class="info-topic-lead">{{ topic.lead }}</p>
+        </div>
+        <img class="info-topic-photo" src="{% static topic.image %}" alt="{{ topic.image_alt }}">
+    </div>
+
+    {% if topic.slug == 'itten' %}
+    <div class="info-swatches" aria-hidden="true">
+        <span class="info-swatch" style="background: #FFD500" title="#FFD500"></span>
+        <span class="info-swatch" style="background: #FF9D00" title="#FF9D00"></span>
+        <span class="info-swatch" style="background: #FF7A00" title="#FF7A00"></span>
+        <span class="info-swatch" style="background: #FF3B30" title="#FF3B30"></span>
+        <span class="info-swatch" style="background: #D10044" title="#D10044"></span>
+        <span class="info-swatch" style="background: #C800FF" title="#C800FF"></span>
+        <span class="info-swatch" style="background: #7A00FF" title="#7A00FF"></span>
+        <span class="info-swatch" style="background: #1E4CFF" title="#1E4CFF"></span>
+        <span class="info-swatch" style="background: #0080FF" title="#0080FF"></span>
+        <span class="info-swatch" style="background: #00E0FF" title="#00E0FF"></span>
+        <span class="info-swatch" style="background: #34C759" title="#34C759"></span>
+        <span class="info-swatch" style="background: #B6FF00" title="#B6FF00"></span>
+    </div>
+    {% elif topic.slug == 'warm-cold' %}
+    <div class="info-temp-blocks" aria-hidden="true">
+        <div class="info-temp-block">
+            <span class="info-temp-label">Тёплые</span>
+            <div class="info-swatches">
+                <span class="info-swatch" style="background: #FF3B30" title="#FF3B30"></span>
+                <span class="info-swatch" style="background: #FF7A00" title="#FF7A00"></span>
+                <span class="info-swatch" style="background: #FFD500" title="#FFD500"></span>
+                <span class="info-swatch" style="background: #FF2D55" title="#FF2D55"></span>
+            </div>
+        </div>
+        <div class="info-temp-block">
+            <span class="info-temp-label">Холодные</span>
+            <div class="info-swatches">
+                <span class="info-swatch" style="background: #00E0FF" title="#00E0FF"></span>
+                <span class="info-swatch" style="background: #0080FF" title="#0080FF"></span>
+                <span class="info-swatch" style="background: #1E4CFF" title="#1E4CFF"></span>
+                <span class="info-swatch" style="background: #7A00FF" title="#7A00FF"></span>
+            </div>
+        </div>
+    </div>
+    {% elif topic.slug == 'color-models' %}
+    <div class="info-models" aria-hidden="true">
+        <div class="info-model-row">
+            <span class="info-temp-label">RGB</span>
+            <div class="info-swatches">
+                <span class="info-swatch" style="background: #FF0000" title="#FF0000"></span>
+                <span class="info-swatch" style="background: #00FF00" title="#00FF00"></span>
+                <span class="info-swatch" style="background: #0000FF" title="#0000FF"></span>
+            </div>
+        </div>
+        <div class="info-model-row">
+            <span class="info-temp-label">CMYK</span>
+            <div class="info-swatches">
+                <span class="info-swatch" style="background: #00CFFF" title="#00CFFF"></span>
+                <span class="info-swatch" style="background: #FF2D9A" title="#FF2D9A"></span>
+                <span class="info-swatch" style="background: #FFE600" title="#FFE600"></span>
+                <span class="info-swatch" style="background: #1A1A1A" title="#1A1A1A"></span>
+            </div>
+        </div>
+    </div>
+    {% elif topic.slug == 'gradient' %}
+    <div class="info-gradients" aria-hidden="true">
+        <div class="info-gradient-bar" style="background: linear-gradient(135deg, #7A00FF, #0066FF, #00E0FF, #FFE600)"></div>
+        <div class="info-gradient-bar" style="background: radial-gradient(circle at 35% 35%, #FFE600, #FF2D9A, #7A00FF, #161616)"></div>
+    </div>
+    {% endif %}
+
+    <div class="info-topic-body">
+        {% for section in topic.sections %}
+        <section class="info-topic-section">
+            <div class="info-topic-section-text">
+                <h2 class="info-topic-heading">{{ section.heading }}</h2>
+                {% for paragraph in section.paragraphs %}
+                <p class="info-topic-text">{{ paragraph }}</p>
+                {% endfor %}
+                {% if section.points %}
+                <ul class="info-topic-list">
+                    {% for item in section.points %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% if section.illustration %}
+            <img class="info-topic-illustration" src="{% static section.illustration %}" alt="{{ section.illustration_alt }}">
+            {% endif %}
+        </section>
+        {% endfor %}
+    </div>
+
+    <div class="info-topic-more">
+        <h2 class="info-topic-more-title">Другие темы</h2>
+        <div class="info-cards">
+            {% for other in other_topics %}
+            <a class="info-card" href="{% url 'info_topic' other.slug %}">
+                <img class="info-card-photo" src="{% static other.image %}" alt="{{ other.image_alt }}">
+                <h3 class="info-card-title">{{ other.title }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
